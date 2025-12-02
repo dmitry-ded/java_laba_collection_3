@@ -14,6 +14,12 @@ public class LinkedListMethods {
         this.leftBound = Objects.requireNonNullElse(leftBound, 0);
         this.rightBound = Objects.requireNonNullElse(rightBound, 1000);
     }
+    private String formatTime(long nanos) {
+        if (nanos < 1_000) return nanos + " ns";
+        if (nanos < 1_000_000) return String.format("%.2f µs", nanos / 1_000.0);
+        if (nanos < 1_000_000_000) return String.format("%.2f ms", nanos / 1_000_000.0);
+        return String.format("%.3f s", nanos / 1_000_000_000.0);
+    }
 
     public String testMethodAdd(int iterations) {
         long startTime = System.nanoTime();
@@ -21,16 +27,16 @@ public class LinkedListMethods {
             int value = leftBound + (int) (Math.random() * (rightBound - leftBound + 1));
             linkedList.add(i, value);
         }
-        long endTime = System.nanoTime();
+        long duration = System.nanoTime() - startTime;
         linkedList.clear();
 
         return """
-                --------------------------------------------
-                LinkedList - ADD by index
-                Iterations: %d
-                Time: %d ns
-                --------------------------------------------
-                """.formatted(iterations, (endTime - startTime));
+              ╭─────────────────────────────────────────╮
+              │  LinkedList → Add by index             │
+              ╰─────────────────────────────────────────╯
+                 Iterations : %,d
+                 Time       : %,d ns (%s)
+              """.formatted(iterations, duration, formatTime(duration));
     }
 
     public String testMethodDelete(int iterations) {
@@ -43,16 +49,16 @@ public class LinkedListMethods {
         for (int i = iterations - 1; i >= 0; i--) {
             linkedList.remove(i);
         }
-        long endTime = System.nanoTime();
+        long duration = System.nanoTime() - startTime;
         linkedList.clear();
 
         return """
-                --------------------------------------------
-                LinkedList - REMOVE by index
-                Iterations: %d
-                Time: %d ns
-                --------------------------------------------
-                """.formatted(iterations, (endTime - startTime));
+              ╭─────────────────────────────────────────╮
+              │  LinkedList → Remove by index          │
+              ╰─────────────────────────────────────────╯
+                 Iterations : %,d
+                 Time       : %,d ns (%s)
+              """.formatted(iterations, duration, formatTime(duration));
     }
 
     public String testMethodGet(int iterations) {
@@ -65,16 +71,16 @@ public class LinkedListMethods {
         for (int i = 0; i < iterations; i++) {
             linkedList.get(i);
         }
-        long endTime = System.nanoTime();
+        long duration = System.nanoTime() - startTime;
         linkedList.clear();
 
         return """
-                --------------------------------------------
-                LinkedList - GET by index
-                Iterations: %d
-                Time: %d ns
-                --------------------------------------------
-                """.formatted(iterations, (endTime - startTime));
+              ╭─────────────────────────────────────────╮
+              │  LinkedList → Get by index             │
+              ╰─────────────────────────────────────────╯
+                 Iterations : %,d
+                 Time       : %,d ns (%s)
+              """.formatted(iterations, duration, formatTime(duration));
     }
 
     public int getRightBound() {
