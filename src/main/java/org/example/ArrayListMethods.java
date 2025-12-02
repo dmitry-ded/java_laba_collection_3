@@ -52,7 +52,6 @@ public class ArrayListMethods {
         }
         long duration = System.nanoTime() - startTime;
         arrayList.clear();
-
         return """
               ╭─────────────────────────────────────────╮
               │  ArrayList → Remove by index           │

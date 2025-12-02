@@ -5,7 +5,6 @@ import java.util.LinkedList;
 
 public class Main {
     public static void main(String[] args) {
-
         var linkedList = new LinkedList<Integer>();
         var timeTestLinked = new LinkedListMethods(linkedList, 0, 10000);
         System.out.println(timeTestLinked.testMethodAdd(1000));

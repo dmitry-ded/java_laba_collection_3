@@ -29,7 +29,6 @@ public class LinkedListMethods {
         }
         long duration = System.nanoTime() - startTime;
         linkedList.clear();
-
         return """
               ╭─────────────────────────────────────────╮
               │  LinkedList → Add by index             │
